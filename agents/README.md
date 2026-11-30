@@ -31,6 +31,9 @@ agents/
   README.md, GLOSSARY.md         # this file and the words it uses (.stow-local-ignore keeps both out of ~)
   .agents/skills/<name>/         # the skill text: SKILL.md and its support files. Pi reads ~/.agents/skills/
   .claude/skills/<name>/         # one relative link per file into .agents/skills/<name>/. Claude Code reads ~/.claude/skills/
+  .pi/agent/AGENTS.md            # my own instructions, loaded by Pi in every project: the tracker line
+  .claude/CLAUDE.md              # a link to the same file, for Claude Code
+  .agents/issue-tracker.md       # the local tracker's rules, which that line points at
 ```
 
 `stow agents` links both trees into `~`. The repo's `.stowrc` passes `--no-folding`, so stow links file by file: **after adding or removing a file, run `cd ~/dotfiles && stow -R agents`.**
@@ -50,10 +53,9 @@ The skills here:
 | `codebase-design` | Called by `tdd` |
 | `retro` | After a session: what went wrong. Calls `writing-for-agents` |
 | `writing-for-agents` | Called by `retro` |
-| `setup-matt-pocock-skills` | Sets a project up for the others (tracker, labels, glossary pointer). Name kept: three skills call it by name |
 | `test-skill` | Mine. Tests the others |
 
-All but `test-skill` are Matt Pocock's, from the course project at b84ff53. His licence (MIT) and what came from where: [THIRD-PARTY.md](THIRD-PARTY.md). The first commit adds them unchanged and each proven sentence is its own commit after that, so `git log -p agents/.agents/skills/<name>` shows every way mine differ from his. Matt's other skills stay in the course project. Left out on purpose: `implement-spec` (it needs Claude Code's sub-agents, and the factory is meant to replace it) and `pr` (this flow opens no pull requests).
+All but `test-skill` are Matt Pocock's, from the course project at b84ff53. His licence (MIT) and what came from where: [THIRD-PARTY.md](THIRD-PARTY.md). The first commit adds them unchanged and each proven sentence is its own commit after that, so `git log -p agents/.agents/skills/<name>` shows every way mine differ from his. Matt's other skills stay in the course project. Left out on purpose: `implement-spec` (it needs Claude Code's sub-agents, and the factory is meant to replace it), `pr` (this flow opens no pull requests) and `setup-matt-pocock-skills` (removed 2026-11-30: the tracker is set once for this Mac, see "The tracker").
 
 Skill groupings that feel off, to revisit when forking a skill: `~/code/ai/software-factories/COUPLING-WATCHLIST.md`.
 
@@ -62,7 +64,7 @@ A skill that names one project's code, stack or domain does not belong here. It 
 ### In each project
 
 ```
-AGENTS.md                        # the project's facts: tracker, commands, glossary pointer. Skills read these
+AGENTS.md                        # the project's facts: commands, conventions, glossary pointer. Skills read these
 .agents/skills/<name>/           # project skills only, such as database-migrations
 .claude/skills -> ../.agents/skills
 .agents/skill-tests/<name>/      # the tests of one skill, global or project
@@ -74,13 +76,21 @@ sidecars/<name>/                 # a sidecar: sidecar.md, expectations.md, repor
 
 A test lives in the project where the problem happened, because its Do lines use that project's domain. The expectation must fail there, then pass there.
 
+## The tracker
+
+Where specs and tickets go is my choice, not a project's, so no project file holds it. `~/.pi/agent/AGENTS.md` (Pi) and `~/.claude/CLAUDE.md` (Claude Code) are one file from this package, loaded in every project. It says: local Markdown under `.scratch/`, rules in `~/.agents/issue-tracker.md`. `to-spec`, `to-tickets` and `code-review` find the tracker there.
+
+- A project that tracks work elsewhere says so in its own `AGENTS.md`, and that wins. Write the rules for that tracker (commands, labels) there too.
+- The lab does not load this file. Every skill test gets the lab's own local tracker.
+- The factory's runner does not see it either. It needs none: a stage is handed its ticket and spec by path.
+
 ## Onboarding a new project
 
 1. `cd` into it and run `lab doctor`. It must be a git repository.
 2. Nothing to install for the skills: every session on this Mac already has them.
-3. Run `/setup-matt-pocock-skills`. It writes the tracker and glossary sections of `AGENTS.md` that `to-spec`, `to-tickets` and `code-review` follow. Choose the local tracker unless the project needs GitHub issues.
-4. Put the project's other facts in `AGENTS.md` (commands, conventions). A skill says how to do a job; the project's facts go here, not into a skill.
-5. Add `.agents/skill-tests/*/reports/` and `sidecars/*/reports/` to `.gitignore`.
+3. Nothing to set up for the tracker either: it is set for this Mac ("The tracker").
+4. Put the project's facts in `AGENTS.md` by hand (commands, conventions, a pointer to `GLOSSARY.md` once `domain-modeling` has written one) and commit it. A skill says how to do a job; the project's facts go here, not into a skill. The `writing-for-agents` skill has the style.
+5. Add `.agents/skill-tests/*/reports/` and `sidecars/*/reports/` to `.gitignore`. In a team's repo nothing of mine is committed, so add `.agents/skill-tests/` and `sidecars/` to `.git/info/exclude` instead; `.scratch/` and `.sandcastle/` are listed there by the factory (`~/code/agent-tools/factory/README.md`, "In a team's repo"). `AGENTS.md`, the glossary and the decisions are the project's and are committed: the lab copies tracked files only.
 6. Work: `/skill:grill-with-docs <idea>` (or `/skill:grilling` when the project has no glossary), then `/skill:to-spec`, then `/skill:to-tickets`, in one conversation. Tangents go to `/split`.
 7. Write no tests up front. The first test in a project comes from the first time a skill misbehaves there (next section).
 
