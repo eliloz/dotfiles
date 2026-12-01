@@ -6,6 +6,7 @@ Most of this README covers **how tools get installed, which manager owns what, a
 
 Other docs:
 - `docs/python.md`: how uv, venvs and site-packages work
+- `docs/second-mac.md`: switching a Mac that already has its own dotfiles over to this repo
 - `nvim/.config/nvim/README.md`: Neovim config layout and plugins
 - `scripts/README.md`: the `dev` and `box` scripts (tmux sessions; Claude in sbx sandboxes)
 - `agents/README.md`: working with coding agents: the flow's skills, how to test them, onboarding a project
