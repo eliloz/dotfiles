@@ -38,8 +38,8 @@ A free-form list of steps typed into a lab, with questions answered from the scr
 _Avoid_: check, lab check
 
 **Tester**:
-The model that judges from what the lab's screens show, and nothing else.
-_Avoid_: lab agent, judge
+The model that drives a lab and judges from what its screens show, and nothing else.
+_Avoid_: lab agent, judge (the Judge is the bench's model, which types nothing)
 
 **Lab run**:
 One opening of a lab, from start to report.
@@ -72,5 +72,21 @@ One execution of one stage on a runner.
 _Avoid_: run (on its own), job
 
 **Check**:
-A deterministic pass-or-fail test of code or files, with no model involved: lint, typecheck, the test suite, or a command the lab runs itself.
+A deterministic pass-or-fail test of code or files, with no model involved: lint, typecheck, the test suite, or a command the lab or the bench runs itself.
 _Avoid_: using it for a scenario
+
+**Bench**:
+Where one stage of the factory is tested from outside, with no screen and no person: the stage is run on a prepared change and its result is held against expectations. Reached as `bench` from a terminal.
+_Avoid_: lab (the lab tests a skill at the keyboard), eval
+
+**Case**:
+One prepared change for a stage to work on, with the expectations its result must meet. Most cases plant one known defect; a clean case plants none.
+_Avoid_: test case, scenario, fixture (the fixture is the project the case is built on)
+
+**Judge**:
+The model that decides a case's judged expectations from the ticket, the change and the stage's output, and nothing else. It types nothing and runs nothing.
+_Avoid_: Tester (the Tester drives a lab and reads its screens), grader
+
+**Bench run**:
+One execution of one case, from the prepared change to the report.
+_Avoid_: run (on its own)

@@ -54,7 +54,7 @@ The skills here:
 | `writing-for-agents` | Called by `retro` |
 | `test-skill` | Mine. Tests the others |
 
-All but `test-skill` are Matt Pocock's, from the course project at b84ff53. His licence (MIT) and what came from where: [THIRD-PARTY.md](THIRD-PARTY.md). The first commit adds them unchanged and each proven sentence is its own commit after that, so `git log -p agents/.agents/skills/<name>` shows every way mine differ from his. Matt's other skills stay in the course project. Left out on purpose: `implement-spec` (it needs Claude Code's sub-agents, and the factory is meant to replace it), `pr` (this flow opens no pull requests) and `setup-matt-pocock-skills` (removed 2026-11-30: the tracker is set once for this Mac, see "The tracker").
+All but `test-skill` are Matt Pocock's, from [mattpocock/skills](https://github.com/mattpocock/skills). His licence (MIT) and what came from where: [THIRD-PARTY.md](THIRD-PARTY.md). The first commit adds them unchanged and each proven sentence is its own commit after that, so `git log -p agents/.agents/skills/<name>` shows every way mine differ from his. Matt's other skills are not installed. Left out on purpose: `implement-spec` (it needs Claude Code's sub-agents, and the factory is meant to replace it), `pr` (this flow opens no pull requests) and `setup-matt-pocock-skills` (removed 2026-11-30: the tracker is set once for this Mac, see "The tracker").
 
 Skill groupings that feel off, to revisit when forking a skill: `~/code/ai/software-factories/COUPLING-WATCHLIST.md`.
 
