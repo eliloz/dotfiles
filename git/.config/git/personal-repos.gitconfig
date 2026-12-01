@@ -1,0 +1,8 @@
+# My personal repos keep my personal identity on every machine, whatever the
+# machine's own identity in ~/.gitconfig is. ~/.gitconfig must include this file
+# AFTER its [user] section (later settings win):
+#   git config --global --add include.path ~/.config/git/personal-repos.gitconfig
+[includeIf "gitdir:~/dotfiles/"]
+	path = personal-identity.gitconfig
+[includeIf "gitdir:~/code/agent-tools/"]
+	path = personal-identity.gitconfig

@@ -3,6 +3,8 @@
 
 # Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
+# PDF rendering library; its pdftotext lets agents read PDFs
+brew "poppler"
 # Port of OpenAI's Whisper model in C/C++
 brew "whisper.cpp"
 
