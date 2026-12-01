@@ -8,8 +8,8 @@ Other docs:
 - `docs/python.md`: how uv, venvs and site-packages work
 - `nvim/.config/nvim/README.md`: Neovim config layout and plugins
 - `scripts/README.md`: the `dev` and `box` scripts (tmux sessions; Claude in sbx sandboxes)
-- `agents/README.md`: working with coding agents: the flow's skills, how to test them, sidecars, onboarding a project
-- The agent tools (the factory, the lab and bench, and the Pi commands `/split`, `/sidecar`, `/lab`) are programs, not config, and live in their own repo, `~/code/agent-tools`. Its README covers setup; its `docs/guide.html` is the browsable guide to the skills and the tools
+- `agents/README.md`: working with coding agents: the flow's skills, how to test them, onboarding a project
+- The agent tools (the factory, the lab and bench, and the Pi commands `/split` and `/lab`) are programs, not config, and live in their own repo, `~/code/agent-tools`. Its README covers setup; its `docs/guide.html` is the browsable guide to the skills and the tools
 
 ---
 
@@ -25,7 +25,7 @@ Every tool has exactly one owner. If you're not sure where something belongs, us
 | **Mason** (in Neovim) | Editor tooling only: LSP servers, formatters, linters | `nvim/.config/nvim/lua/eli/plugins/mason.lua` | `~/.local/share/nvim/mason` |
 | **rustup** | The Rust toolchain (rustc, cargo, clippy, rustfmt, and rust-analyzer as a component, so it always matches the compiler). `~/.cargo/bin` holds rustup's proxies, which forward to the active toolchain. Rust CLIs (cargo-expand, wr) are `cargo:` entries in the mise config, not plain `cargo install` | none: its own installer | `~/.rustup`, `~/.cargo` |
 | **elan** | The Lean toolchain | none: its own installer | `~/.elan` |
-| **agent-tools** (its own repo) | The `factory`, `lab` and `bench` commands, and the Pi extensions `/split`, `/sidecar`, `/lab` | none here: `~/code/agent-tools`, set up by its `./install` | linked into `~/.local/bin`; registered with `pi install` |
+| **agent-tools** (its own repo) | The `factory`, `lab` and `bench` commands, and the Pi extensions `/split` and `/lab` | none here: `~/code/agent-tools`, set up by its `./install` | linked into `~/.local/bin`; registered with `pi install` |
 | **herdr-core** | The server behind the Herdr app (brew cask `herdr-app`), and its `hc` CLI. The app installs it on first launch; `hc update` updates it | none: its own installer | `~/.local/share/herdr-core`, linked as `~/.local/bin/hc` |
 
 ## Installing something new
@@ -145,7 +145,7 @@ Installers like to append lines to these files (rustup, JetBrains Toolbox, pipx)
 6. Install rustup (https://rustup.rs), then `rustup component add rust-analyzer`, then `mise install` again so the `cargo:` CLIs (cargo-expand, and workshop-runner, which provides `wr`) build now that cargo exists. Install elan if needed.
 7. Open Herdr once (`open -a Herdr`). It installs herdr-core and links `hc` into `~/.local/bin`. Check with `hc server status`. Two of its files are tracked in `herdr-app/`: `settings.json` sets the terminal font to MesloLGS Nerd Font Mono, the same as Ghostty, so Nerd Font icons draw under the cursor and in selections; `keys.json` adds tmux-style `ctrl-a` prefix bindings next to Herdr's defaults. Herdr writes both files itself, so check `git diff` after changing settings or bindings in the app.
 8. agents: the `agents/` package holds the skills used in every project (the flow's eleven, and `test-skill`, which tests them in the lab), and my own instructions for every project: one file, linked as `~/.pi/agent/AGENTS.md` for Pi and `~/.claude/CLAUDE.md` for Claude Code, which says where specs and tickets go. One copy each in `agents/.agents/skills/<name>/` (Pi reads `~/.agents/skills/`); `agents/.claude/skills/<name>/` holds relative links to the same files (Claude Code reads `~/.claude/skills/`). How to use and test them: `agents/README.md`. Testing needs the lab (step 9).
-9. The agent tools: `git clone https://github.com/eliloz/agent-tools.git ~/code/agent-tools && cd ~/code/agent-tools && ./install`. That installs their dependencies, links `factory`, `lab` and `bench` into `~/.local/bin`, registers the Pi extensions (`/split`, `/sidecar`, `/lab`) with `pi install`, and sets up how Pi looks (the powerline footer, the autocomplete list above the input, two display settings). They need `hc` and `herdr-app` on PATH (step 7), and the skills (step 8). Then `lab doctor` from inside a git project: every line must show ✓. The factory also needs Docker Desktop. `~/.pi/agent/settings.json` and `auth.json` are not tracked: pi rewrites the first, and the second holds credentials. Log in and set the default model on each machine by hand. Everything else about the tools: that repo's `README.md`.
+9. The agent tools: `git clone https://github.com/eliloz/agent-tools.git ~/code/agent-tools && cd ~/code/agent-tools && ./install`. That installs their dependencies, links `factory`, `lab` and `bench` into `~/.local/bin`, registers the Pi extensions (`/split`, `/lab`) with `pi install`, and sets up how Pi looks (the powerline footer, the autocomplete list above the input, two display settings). They need `hc` and `herdr-app` on PATH (step 7), and the skills (step 8). Then `lab doctor` from inside a git project: every line must show ✓. The factory also needs Docker Desktop. `~/.pi/agent/settings.json` and `auth.json` are not tracked: pi rewrites the first, and the second holds credentials. Log in and set the default model on each machine by hand. Everything else about the tools: that repo's `README.md`.
 10. Open `nvim` once. mason-tool-installer installs everything in `ensure_installed` in the background. Check with `:Mason`.
 
 The order matters: Mason (step 10) needs node, go and python3 from steps 4 and 5 to already be there.

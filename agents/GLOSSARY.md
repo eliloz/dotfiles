@@ -11,26 +11,12 @@ The one conversation you work in.
 _Avoid_: main agent, primary session
 
 **Command**:
-Something typed with a slash inside the harness that runs code and adds no turn to Main: `/split`, `/sidecar`, `/lab`.
+Something typed with a slash inside the harness that runs code and adds no turn to Main: `/split`, `/lab`.
 _Avoid_: workspace helper, tool, extension (that is only how a command is installed)
 
 **Skill**:
 A prompt that Main follows when you invoke it by name. It does the work in Main's own conversation.
 _Avoid_: slash command, prompt file
-
-**Sidecar**:
-A model with instructions saved in a project, running in its own pane beside Main and watching Main's prompts and replies. It never changes anything; it only shows findings.
-_Avoid_: agent, supporting agent, role, starter
-
-**Instructions**:
-The text that tells a sidecar what to do.
-_Avoid_: job, role, system prompt
-
-**Finding**:
-One numbered item a sidecar shows in its own pane.
-
-**Note**:
-A finding you chose to send to Main.
 
 ### In the lab
 
@@ -43,9 +29,6 @@ _Avoid_: sample project, test repo
 
 **Expectation**:
 One titled statement of what must happen and what must never happen when a given thing is typed. Written before the change it guards, and never loosened.
-
-**Sidecar test**:
-A lab test of one sidecar against its expectations.
 
 **Skill test**:
 A lab test of one skill, loaded into Main, against its expectations.
@@ -66,7 +49,7 @@ _Avoid_: run (on its own)
 The record of one lab run: for each expectation or step, what was tried, what was expected, what happened, and a quote from the screen.
 
 **Baseline**:
-The recorded pass counts of every expectation for one skill or sidecar, with the date, model and fixture commit they were measured on.
+The recorded pass counts of every expectation for one skill, with the date, model and fixture commit they were measured on.
 
 ### Unattended
 

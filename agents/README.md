@@ -1,8 +1,8 @@
 # agents
 
-How I work with coding agents on this Mac: the skills I use in every project, how they are tested, and sidecars. One copy of each skill's text lives here. Each project keeps its own tests. The programs (the lab, the bench, the factory, `/sidecar`, `/split`) are in their own repo, `~/code/agent-tools`.
+How I work with coding agents on this Mac: the skills I use in every project and how they are tested. One copy of each skill's text lives here. Each project keeps its own tests. The programs (the lab, the bench, the factory, `/split`) are in their own repo, `~/code/agent-tools`.
 
-Words follow [GLOSSARY.md](GLOSSARY.md), in this folder: **Main**, **skill**, **sidecar**, **lab**, **expectation**, **baseline**, **Check**, **Tester**.
+Words follow [GLOSSARY.md](GLOSSARY.md), in this folder: **Main**, **skill**, **lab**, **expectation**, **baseline**, **Check**, **Tester**.
 
 ## The pieces
 
@@ -10,16 +10,15 @@ Words follow [GLOSSARY.md](GLOSSARY.md), in this folder: **Main**, **skill**, **
 |---|---|---|
 | The flow's skills | Prompts Main follows: grill → spec → tickets → implement → review, then retro | `agents/.agents/skills/` (here) |
 | `test-skill` | A skill that tests another skill: it picks the lab runs for you | `agents/.agents/skills/test-skill/` |
-| The lab | An isolated second workspace where a skill or sidecar is tested from outside. `lab` in a terminal, `/lab` in Pi | `~/code/agent-tools/lab/` |
-| `/sidecar` | Opens a sidecar: a model in its own pane that watches Main and shows findings | `~/code/agent-tools/extensions/sidecar/` |
+| The lab | An isolated second workspace where a skill is tested from outside. `lab` in a terminal, `/lab` in Pi | `~/code/agent-tools/lab/` |
 | `/split` | Branches Main into a new pane, for a tangent | `~/code/agent-tools/extensions/split/` |
 | The factory and the bench | The unattended stages (implement, review) in Docker, and what tests them | `~/code/agent-tools/factory/`, `lab/` |
 
 ## What it needs
 
-- **macOS, the Herdr app and Pi.** The lab opens its own copy of Herdr ("Herdr Lab": separate window, core and socket), so your daily Herdr is never touched. Without Herdr there is no lab. `/sidecar` and `/split` also open Herdr panes.
+- **macOS, the Herdr app and Pi.** The lab opens its own copy of Herdr ("Herdr Lab": separate window, core and socket), so your daily Herdr is never touched. Without Herdr there is no lab. `/split` also opens a Herdr pane.
 - The skills themselves work in Pi and in Claude Code. Only testing them needs the lab.
-- **`lab doctor`** checks all of it (Herdr, `hc`, the Herdr Lab copy, Pi, the model logins, `/split`, `/sidecar`). Every line must show ✓. Run it from inside a git project.
+- **`lab doctor`** checks all of it (Herdr, `hc`, the Herdr Lab copy, Pi, the model logins, `/split`). Every line must show ✓. Run it from inside a git project.
 - Installing Herdr, Pi, the stow packages and the tools: the main `README.md`, "Setting up a new machine".
 
 ## Layout
@@ -71,7 +70,6 @@ AGENTS.md                        # the project's facts: commands, conventions, g
   expectations.md                # yours; never loosened
   BASELINE.md                    # pass counts per expectation, and what produced them
   reports/                       # one report per lab run (gitignored)
-sidecars/<name>/                 # a sidecar: sidecar.md, expectations.md, reports/
 ```
 
 A test lives in the project where the problem happened, because its Do lines use that project's domain. The expectation must fail there, then pass there.
@@ -90,7 +88,7 @@ Where specs and tickets go is my choice, not a project's, so no project file hol
 2. Nothing to install for the skills: every session on this Mac already has them.
 3. Nothing to set up for the tracker either: it is set for this Mac ("The tracker").
 4. Put the project's facts in `AGENTS.md` by hand (commands, conventions, a pointer to `GLOSSARY.md` once `domain-modeling` has written one) and commit it. A skill says how to do a job; the project's facts go here, not into a skill. The `writing-for-agents` skill has the style.
-5. Add `.agents/skill-tests/*/reports/` and `sidecars/*/reports/` to `.gitignore`. In a team's repo nothing of mine is committed, so add `.agents/skill-tests/` and `sidecars/` to `.git/info/exclude` instead; `.scratch/` and `.sandcastle/` are listed there by the factory (`~/code/agent-tools/factory/README.md`, "In a team's repo"). `AGENTS.md`, the glossary and the decisions are the project's and are committed: the lab copies tracked files only.
+5. Add `.agents/skill-tests/*/reports/` to `.gitignore`. In a team's repo nothing of mine is committed, so add `.agents/skill-tests/` to `.git/info/exclude` instead; `.scratch/` and `.sandcastle/` are listed there by the factory (`~/code/agent-tools/factory/README.md`, "In a team's repo"). `AGENTS.md`, the glossary and the decisions are the project's and are committed: the lab copies tracked files only.
 6. Work: `/skill:grill-with-docs <idea>` (or `/skill:grilling` when the project has no glossary), then `/skill:to-spec`, then `/skill:to-tickets`, in one conversation. Tangents go to `/split`.
 7. Write no tests up front. The first test in a project comes from the first time a skill misbehaves there (next section).
 
@@ -143,32 +141,9 @@ It announces every batch of lab runs (how many, and why) and waits for your yes.
 
 `BASELINE.md` records the skill's path and a content hash of its `SKILL.md`, besides the commit. `test-skill` compares the hash, so a baseline stays current when a skill moves between repositories unchanged.
 
-## Sidecars
-
-Sidecars are not part of the flow, and none runs routinely. A sidecar belongs to one project: `sidecars/<name>/sidecar.md`, whose `## Instructions` section is what the model gets.
-
-| To | Do |
-|---|---|
-| Create one | In Pi: `/lab new <Name> [what it does]`. Main writes the expectations with you first, then the instructions, then runs the lab until they pass (three tries at most) |
-| Use one | `/sidecar <Name>` opens it beside Main. It shows numbered findings in its own pane. `/sidecar send main #N` sends one to Main as a note. `/sidecar stop <Name>` closes it. `/sidecar --help` for the rest |
-| Test one | `lab test <Name> --runs 5 --behind`. `lab report <Name>` shows the latest report. `lab sidecars` lists those with expectations |
-| Change one | Add the expectation first and see it fail. Then change only `## Instructions`, never the expectations, and rerun |
-
-After changing the `/sidecar` code or the lab's sidecar-test code, run the Critic's test in `~/code/sandbox/rentaplace`.
-
-### Widgets
-
-Not built. In the mega course a widget is a pane that gathers a status with a script, has a small model judge it, and shows a short list (to-dos, issues). There is no `/widget` command here and the lab has no widget test. Building one would mean:
-
-1. A `/widget` command beside `/sidecar` in `~/code/agent-tools/extensions/`, with a widget saved in the project as `widgets/<name>/` (instructions and expectations), like a sidecar.
-2. A third kind of lab test beside the sidecar test and the skill test, so its expectations can be run.
-3. A **Widget** entry in `GLOSSARY.md` first.
-
-Build it when a real need shows up, not before.
-
 ## The lab, the bench, `/split`
 
-They are programs, in `~/code/agent-tools`. What a lab run does, how it uses Herdr, the lab's commands and how I normally use them: `~/code/agent-tools/lab/README.md`. `/split` and `/sidecar`: `~/code/agent-tools/README.md`, "The Pi commands". Here the lab is mostly reached through `test-skill` (above).
+They are programs, in `~/code/agent-tools`. What a lab run does, how it uses Herdr, the lab's commands and how I normally use them: `~/code/agent-tools/lab/README.md`. `/split`: `~/code/agent-tools/README.md`, "The Pi commands". Here the lab is mostly reached through `test-skill` (above).
 
 The short form, from a project's root: `lab doctor`, then `lab test skill <name> --runs 5 --behind`, then `lab report skill <name>`. A file must be committed, or at least `git add`ed, before a lab sees it. Every run spends model tokens; `LAB_MODEL` sets a cheaper default model.
 
